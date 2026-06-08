@@ -1,0 +1,197 @@
+/* ─── Navbar ─────────────────────────────────────────────────────────────── */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+}
+
+/* ─── Page Layouts ───────────────────────────────────────────────────────── */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: hsl(var(--muted));
+  padding: 1rem;
+}
+
+.dashboard-page {
+  min-height: calc(100vh - 57px);
+  background-color: hsl(var(--muted));
+}
+
+/* ─── Doctor Cards ───────────────────────────────────────────────────────── */
+
+.doctor-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.doctor-card:hover {
+  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.1);
+  transform: translateY(-2px);
+}
+
+/* ─── Appointment Status Badges ──────────────────────────────────────────── */
+
+.status-pending {
+  background-color: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
+}
+
+.status-confirmed {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.status-cancelled {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.status-completed {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+/* ─── Form Styles ────────────────────────────────────────────────────────── */
+
+.form-card {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.form-error {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: hsl(var(--destructive));
+  margin-top: 0.25rem;
+}
+
+.form-success {
+  border-radius: 0.375rem;
+  background-color: #f0fdf4;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  color: #15803d;
+  margin-bottom: 1rem;
+}
+
+/* ─── Table Styles ───────────────────────────────────────────────────────── */
+
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+}
+
+/* ─── Loading States ─────────────────────────────────────────────────────── */
+
+.loading-container {
+  display: flex;
+  min-height: 400px;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--muted));
+  border-top-color: hsl(var(--primary));
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Empty States ───────────────────────────────────────────────────────── */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+}
+
+.empty-state-icon {
+  margin-bottom: 1rem;
+  opacity: 0.4;
+}
+
+/* ─── Availability Slots ─────────────────────────────────────────────────── */
+
+.availability-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  padding: 0.75rem 1rem;
+  transition: background-color 0.15s ease;
+}
+
+.availability-slot:hover {
+  background-color: hsl(var(--muted));
+}
+
+/* ─── Responsive Utilities ───────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .hide-on-mobile {
+    display: none;
+  }
+
+  .form-card {
+    max-width: 100%;
+  }
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease forwards;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease forwards;
+}
