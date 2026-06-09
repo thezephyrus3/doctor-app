@@ -27,9 +27,9 @@ export default function ManageProfile() {
   useEffect(() => {
     if (data) {
       setForm({
-        specialization: data.specialization ?? "",
-        bio: data.bio ?? "",
-        consultation_fee: String(data.consultation_fee ?? ""),
+        specialization: data.data?.specialization ?? "",
+        bio: data.data?.bio ?? "",
+        consultation_fee: String(data.data?.consultation_fee ?? ""),
       });
     }
   }, [data]);
